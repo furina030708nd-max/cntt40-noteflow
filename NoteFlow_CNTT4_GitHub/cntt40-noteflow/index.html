@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Ứng dụng quản lý ghi chú cá nhân - Assignment CNTT 4.0">
+  <title>NoteFlow — Quản lý ghi chú cá nhân</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="NoteFlow trang chủ">
+        <span class="brand-mark">N</span><span>Note<span class="brand-light">Flow</span><small>PERSONAL WORKSPACE</small></span>
+      </a>
+      <button class="workspace-switch"><span class="workspace-avatar">P</span><span><b>Không gian cá nhân</b><small>Gói học tập · CNTT 4.0</small></span><span class="chevron">⌄</span></button>
+      <div class="nav-label">KHÔNG GIAN LÀM VIỆC</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="all"><span class="nav-icon">▦</span>Tất cả ghi chú <span class="nav-count" id="allCount">10</span></button>
+        <button class="nav-item" data-view="pinned"><span class="nav-icon">⌑</span>Đã ghim</button>
+        <button class="nav-item" data-view="recent"><span class="nav-icon">◷</span>Gần đây</button>
+      </nav>
+      <div class="nav-label category-label">DANH MỤC <button id="addCategory" title="Thêm danh mục">＋</button></div>
+      <nav class="nav-list" id="categoryNav">
+        <button class="nav-item" data-category="Học tập"><span class="category-dot blue"></span>Học tập</button>
+        <button class="nav-item" data-category="Công việc"><span class="category-dot purple"></span>Công việc</button>
+        <button class="nav-item" data-category="Ý tưởng"><span class="category-dot orange"></span>Ý tưởng</button>
+        <button class="nav-item" data-category="Cá nhân"><span class="category-dot green"></span>Cá nhân</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-card"><div class="storage-head"><span>Tiến độ sử dụng</span><b id="storagePercent">10%</b></div><div class="progress"><span id="storageBar"></span></div><small><span id="storageCount">10</span> ghi chú trong không gian của bạn</small></div>
+        <button class="nav-item" id="exportBtn"><span class="nav-icon">⇩</span>Xuất dữ liệu</button>
+        <button class="profile"><span class="profile-avatar">PT</span><span><b>Người dùng</b><small>Thành viên cá nhân</small></span><span class="more">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Mở menu">☰</button>
+        <div class="breadcrumbs">Không gian cá nhân <span>/</span> <b id="breadcrumb">Tất cả ghi chú</b></div>
+        <div class="top-actions">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Tìm kiếm ghi chú..."><kbd>⌘ K</kbd></label>
+          <button class="icon-button" id="themeToggle" title="Đổi giao diện">◐</button>
+          <button class="avatar-small" title="Tài khoản">PT</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span>WORKSPACE CỦA BẠN</div><h1 id="pageTitle">Tất cả ghi chú<span class="title-period">.</span></h1><p class="subheading">Ghi lại ý tưởng, sắp xếp kiến thức và làm chủ công việc mỗi ngày.</p></div>
+          <button class="primary-button" id="newNoteBtn"><span>＋</span> Tạo ghi chú mới</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Tổng ghi chú</span><span class="stat-icon indigo">▤</span></div><strong id="statTotal">10</strong><small><span class="trend">↗</span> Được lưu trong workspace</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Đã ghim</span><span class="stat-icon amber">⌑</span></div><strong id="statPinned">3</strong><small>Ghi chú quan trọng</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Danh mục</span><span class="stat-icon teal">▦</span></div><strong id="statCategories">4</strong><small>Nhóm nội dung của bạn</small></article>
+          <article class="stat-card highlight-stat"><div class="stat-top"><span>Chuỗi học tập</span><span class="stat-icon pink">✦</span></div><strong>5 <em>ngày</em></strong><small>Thử thách ghi chú 5 ngày</small></article>
+        </div>
+
+        <div class="section-toolbar"><div><h2>Ghi chú của bạn</h2><p id="resultSummary">10 ghi chú được sắp xếp theo thời gian</p></div><div class="toolbar-controls"><select id="sortSelect" aria-label="Sắp xếp"><option value="newest">Mới nhất</option><option value="oldest">Cũ nhất</option><option value="az">Tên A–Z</option></select><button class="view-toggle active" title="Dạng lưới">▦</button><button class="view-toggle" title="Dạng danh sách">☷</button></div></div>
+        <div class="filter-row" id="filterRow"><button class="filter-chip selected" data-filter="all">Tất cả</button><button class="filter-chip" data-filter="Học tập">Học tập</button><button class="filter-chip" data-filter="Công việc">Công việc</button><button class="filter-chip" data-filter="Ý tưởng">Ý tưởng</button><button class="filter-chip" data-filter="Cá nhân">Cá nhân</button></div>
+        <div class="notes-grid" id="notesGrid"></div>
+        <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>Chưa tìm thấy ghi chú</h3><p>Thử từ khóa khác hoặc tạo một ghi chú mới nhé.</p><button class="primary-button" id="emptyCreate">＋ Tạo ghi chú</button></div>
+
+        <section class="ai-banner">
+          <div class="ai-orb">✳</div><div class="ai-copy"><span class="ai-label">AI NOTE ASSISTANT</span><h3>Biến ghi chú thành hành động.</h3><p>Nhờ trợ lý AI tóm tắt nội dung, gợi ý việc cần làm hoặc tạo câu hỏi ôn tập.</p></div>
+          <button class="ai-button" id="openAiBtn">Khám phá trợ lý AI <span>↗</span></button>
+        </section>
+        <footer>© 2026 NoteFlow · Sản phẩm thực hành học phần CNTT 4.0 <span>Được thiết kế để tập trung vào điều quan trọng.</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="noteModal">
+    <section class="modal note-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><span class="modal-kicker">NOTE EDITOR</span><h2 id="modalTitle">Tạo ghi chú mới</h2></div><button class="close-button" data-close="noteModal">×</button></div>
+      <form id="noteForm">
+        <input type="hidden" id="noteId">
+        <label class="field-label" for="noteTitle">Tiêu đề ghi chú</label><input class="text-field title-field" id="noteTitle" maxlength="90" placeholder="Ví dụ: Tổng quan về trí tuệ nhân tạo..." required>
+        <label class="field-label" for="noteContent">Nội dung</label><textarea class="text-field content-field" id="noteContent" rows="7" placeholder="Viết những điều bạn muốn ghi nhớ..." required></textarea>
+        <div class="field-row"><div class="field-group"><label class="field-label" for="noteCategory">Danh mục</label><select class="text-field" id="noteCategory"><option>Học tập</option><option>Công việc</option><option>Ý tưởng</option><option>Cá nhân</option></select></div><div class="field-group"><label class="field-label" for="noteColor">Màu ghi chú</label><select class="text-field" id="noteColor"><option value="blue">Xanh dương</option><option value="purple">Tím</option><option value="orange">Cam</option><option value="green">Xanh lá</option></select></div></div>
+        <label class="pin-option"><input type="checkbox" id="notePinned"> <span>Ghim ghi chú này lên đầu</span></label>
+        <div class="modal-actions"><button type="button" class="secondary-button" data-close="noteModal">Hủy</button><button type="submit" class="primary-button">Lưu ghi chú <span>→</span></button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="aiModal">
+    <section class="modal ai-modal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+      <div class="modal-head"><div><span class="modal-kicker">✳ AI NOTE ASSISTANT</span><h2 id="aiTitle">Trợ lý học tập AI</h2></div><button class="close-button" data-close="aiModal">×</button></div>
+      <p class="ai-intro">Chọn một ghi chú và tác vụ. Bản demo này xử lý nội dung ngay trên trình duyệt, không gửi dữ liệu lên máy chủ.</p>
+      <label class="field-label" for="aiNoteSelect">Chọn ghi chú</label><select class="text-field" id="aiNoteSelect"></select>
+      <div class="ai-task-grid"><button class="ai-task selected" data-task="summary"><b>✧</b><span><strong>Tóm tắt</strong><small>Rút gọn ý chính</small></span></button><button class="ai-task" data-task="questions"><b>?</b><span><strong>Câu hỏi ôn tập</strong><small>Tự kiểm tra kiến thức</small></span></button><button class="ai-task" data-task="actions"><b>✓</b><span><strong>Việc cần làm</strong><small>Chuyển ý tưởng thành bước</small></span></button></div>
+      <button class="primary-button ai-run" id="runAiBtn">Tạo nội dung <span>→</span></button>
+      <div class="ai-result hidden" id="aiResult"><div class="ai-result-head">KẾT QUẢ GỢI Ý <button id="copyAiBtn">Sao chép</button></div><div id="aiOutput"></div></div>
+      <p class="ai-disclaimer">Lưu ý: Đây là tính năng AI mô phỏng bằng quy tắc JavaScript, chưa kết nối mô hình AI bên ngoài.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
